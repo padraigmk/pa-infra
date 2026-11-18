@@ -10,6 +10,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && locale-gen en_GB.UTF-8
 
+# Runtime libraries for headless Chromium (Playwright), so Cal can screenshot
+# and check pages it builds. The browser itself is installed per-user in ~.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
+      libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+      libgbm1 libpango-1.0-0 libcairo2 libasound2t64 libdbus-1-3 fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
 # build-essential is not optional. @tobilu/qmd depends on better-sqlite3, a
 # native module. When npm finds no prebuilt binary matching the base image's
 # node/ABI it falls back to `node-gyp rebuild`, which needs make and g++.
