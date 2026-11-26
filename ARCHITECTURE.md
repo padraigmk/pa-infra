@@ -505,8 +505,10 @@ offline key (hardware key, or one stored in the password manager).
   *new* connection before closing it. ufw is stateful, so an existing session
   survives a rule deletion even when new connections are blocked. Run
   `sshd -t` before reloading sshd.
-- Tailscale node key expiry (due 2026-11-26 unless disabled) no longer locks
-  you out, but it does take the voice gateway (`tailscale serve`) offline.
+- Tailscale node key expiry is **disabled** for this machine (2026-11-26,
+  after it expired and logged the host out). If it is ever re-enabled, an
+  expiry takes every `tailscale serve` port offline (Agent UI, calweb,
+  songbook, hub); `tailscale up` re-auths and the serve config survives.
 
 ## Runbook
 
